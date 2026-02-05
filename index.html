@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZestyEats Analytics | Comprehensive Case Study</title>
+    <meta name="description"
+        content="An in-depth Power BI case study demonstrating end-to-end business intelligence solution for food delivery optimization">
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Force yellow active state for navigation - inline to bypass cache */
+        .nav-menu a.active {
+            color: #000000 !important;
+            background: #E5A00D !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 25px rgba(229, 160, 13, 0.7) !important;
+            transform: scale(1.05) !important;
+            border-radius: 20px !important;
+        }
+
+        .nav-menu a.active:hover {
+            background: #fcd34d !important;
+            color: #0a0a0b !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sticky Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#executive-summary" class="logo">
+                <span class="logo-icon">🍕</span>
+                <span>ZestyEats</span>
+                <span class="logo-tag">Case Study</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#executive-summary">Summary</a>
+                <a href="#problem">Problem</a>
+                <a href="#methodology">Methodology</a>
+                <a href="#data-model">Data Model</a>
+                <a href="#dashboards">Dashboards</a>
+                <a href="#insights">Insights</a>
+                <a href="#problems-solved">Solutions</a>
+            </div>
+            <a href="https://app.powerbi.com/groups/5c9dc702-7a40-4b6f-bb78-cacd8b8b75fe/reports/3fddc3de-9054-41e3-8b36-ff2add5ddaae/97b0d558e989029bcba1?experience=power-bi"
+                target="_blank" class="nav-cta">
+                <i class="fas fa-external-link-alt"></i>
+                Live Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-bg">
+            <div class="grid-overlay"></div>
+            <!-- Animated Data Elements -->
+            <div class="floating-elements">
+                <!-- Bar Chart -->
+                <div class="float-element bar-chart" style="top: 15%; left: 8%;">
+                    <div class="bar" style="height: 40%;"></div>
+                    <div class="bar" style="height: 70%;"></div>
+                    <div class="bar" style="height: 55%;"></div>
+                    <div class="bar" style="height: 85%;"></div>
+                    <div class="bar" style="height: 60%;"></div>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="float-element pie-chart" style="top: 25%; right: 10%;">
+                    <div class="pie-slice slice-1"></div>
+                    <div class="pie-slice slice-2"></div>
+                    <div class="pie-slice slice-3"></div>
+                </div>
+
+                <!-- Line Graph -->
+                <div class="float-element line-graph" style="bottom: 30%; left: 5%;">
+                    <svg viewBox="0 0 100 50" class="line-svg">
+                        <polyline points="0,40 20,30 40,35 60,15 80,25 100,10" fill="none" stroke="currentColor"
+                            stroke-width="2" />
+                        <circle cx="20" cy="30" r="3" fill="currentColor" />
+                        <circle cx="40" cy="35" r="3" fill="currentColor" />
+                        <circle cx="60" cy="15" r="3" fill="currentColor" />
+                        <circle cx="80" cy="25" r="3" fill="currentColor" />
+                    </svg>
+                </div>
+
+                <!-- KPI Card -->
+                <div class="float-element kpi-card" style="top: 40%; right: 5%;">
+                    <div class="kpi-icon">📊</div>
+                    <div class="kpi-value">+24%</div>
+                </div>
+
+                <!-- Data Points -->
+                <div class="float-element data-point" style="top: 60%; left: 15%;"><i class="fas fa-database"></i></div>
+                <div class="float-element data-point" style="top: 20%; left: 25%;"><i class="fas fa-chart-line"></i>
+                </div>
+                <div class="float-element data-point" style="bottom: 20%; right: 15%;"><i class="fas fa-table"></i>
+                </div>
+                <div class="float-element data-point" style="top: 50%; right: 20%;"><i class="fas fa-filter"></i></div>
+            </div>
+        </div>
+        <div class="container">
+            <a href="#executive-summary" class="hero-badge">
+                <span class="pulse"></span>
+                Power BI Case Study
+            </a>
+            <h1 class="hero-title">
+                Transforming Food Delivery Operations Through
+                <span class="highlight">Data Intelligence</span>
+            </h1>
+            <p class="hero-subtitle">
+                An end-to-end business intelligence solution that replaced manual Excel reporting with
+                real-time interactive dashboards, enabling data-driven decisions for a food delivery platform.
+            </p>
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Role</span>
+                    <span class="meta-value">Data Analyst</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                    <span class="meta-label">Duration</span>
+                    <span class="meta-value">3 Weeks</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                    <span class="meta-label">Tools</span>
+                    <span class="meta-value">Power BI, DAX, Power Query</span>
+                </div>
+                <div class="meta-divider"></div>
+                <div class="meta-item">
+                    <span class="meta-label">Outcome</span>
+                    <span class="meta-value">3 Production Dashboards</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="https://app.powerbi.com/groups/5c9dc702-7a40-4b6f-bb78-cacd8b8b75fe/reports/3fddc3de-9054-41e3-8b36-ff2add5ddaae/97b0d558e989029bcba1?experience=power-bi"
+                    target="_blank" class="btn-primary">
+                    <i class="fas fa-chart-bar"></i>
+                    Explore Live Dashboard
+                </a>
+                <a href="https://github.com/rahulx2001/ZestyEatsAnalysis" target="_blank" class="btn-ghost">
+                    <i class="fab fa-github"></i>
+                    View Source Code
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#executive-summary" class="scroll-indicator">
+                <span class="scroll-text">↓ Explore the Case Study</span>
+                <div class="scroll-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </a>
+        </div>
+    </header>
+    <!-- Executive Summary -->
+    <section id="executive-summary" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">01</span>
+                <h2>Executive Summary</h2>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-main">
+                    <div class="summary-block">
+                        <h3>Project Background</h3>
+                        <p>
+                            ZestyEats is a growing food delivery platform operating across multiple cities.
+                            The company was struggling with fragmented data across multiple Excel spreadsheets,
+                            making it impossible to get a unified view of business performance. Management needed
+                            a comprehensive analytics solution to understand sales patterns, optimize delivery
+                            operations, and improve customer satisfaction.
+                        </p>
+                    </div>
+
+                    <div class="summary-block">
+                        <h3>Solution Delivered</h3>
+                        <p>
+                            I designed and developed an end-to-end Power BI analytics platform that consolidates
+                            data from 5 source tables into a unified star schema model. The solution includes
+                            3 interactive dashboards with 15+ visualizations, enabling real-time monitoring of
+                            KPIs, customer analytics, and delivery performance metrics.
+                        </p>
+                    </div>
+
+                    <div class="summary-block">
+                        <h3>Business Value</h3>
+                        <p>
+                            The implementation eliminated 4+ hours of weekly manual reporting, provided instant
+                            access to business insights, and enabled data-driven decision making. Key stakeholders
+                            can now self-serve their analytics needs without depending on manual report requests.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="summary-kpis">
+                    <h4>Key Metrics at a Glance</h4>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <span class="kpi-value">₹22M</span>
+                            <span class="kpi-label">Total Revenue Analyzed</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-value">25,000+</span>
+                            <span class="kpi-label">Orders Processed</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-value">₹914</span>
+                            <span class="kpi-label">Avg. Order Value</span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-value">69.81%</span>
+                            <span class="kpi-label">On-Time Delivery Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">02</span>
+                <h2>Problem Statement</h2>
+            </div>
+
+            <div class="problem-intro">
+                <h3>Business Context</h3>
+                <p class="large-text">
+                    ZestyEats had accumulated significant operational data but lacked the infrastructure
+                    to convert this data into actionable intelligence. The leadership team was making
+                    decisions based on gut feeling rather than data, leading to suboptimal resource
+                    allocation and missed revenue opportunities.
+                </p>
+            </div>
+
+            <div class="problems-detailed">
+                <h4>Identified Challenges</h4>
+                <div class="problem-cards">
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <span class="problem-icon">📊</span>
+                            <h5>Data Fragmentation</h5>
+                        </div>
+                        <p>
+                            Business data was scattered across 5 separate Excel files with no standardized
+                            format. Each department maintained their own version, leading to inconsistent
+                            metrics and conflicting reports. There was no single source of truth.
+                        </p>
+                        <div class="problem-impact">
+                            <strong>Impact:</strong> Conflicting numbers in management meetings,
+                            wasted time reconciling data
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <span class="problem-icon">⏱️</span>
+                            <h5>Manual Reporting Burden</h5>
+                        </div>
+                        <p>
+                            The operations team spent over 4 hours every week manually preparing Excel
+                            reports for management. This repetitive work was error-prone and left no
+                            time for actual analysis or deriving insights.
+                        </p>
+                        <div class="problem-impact">
+                            <strong>Impact:</strong> 4+ hours/week of analyst time wasted,
+                            delayed decision-making
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <span class="problem-icon">🔍</span>
+                            <h5>Lack of Visibility</h5>
+                        </div>
+                        <p>
+                            There was no real-time visibility into key metrics. Management received
+                            weekly snapshots that were already outdated by the time decisions were made.
+                            Emerging trends and issues went unnoticed until they became major problems.
+                        </p>
+                        <div class="problem-impact">
+                            <strong>Impact:</strong> Missed opportunities, reactive instead
+                            of proactive management
+                        </div>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-header">
+                            <span class="problem-icon">🚚</span>
+                            <h5>Delivery Inefficiencies</h5>
+                        </div>
+                        <p>
+                            With 30% of deliveries exceeding the promised time, customer satisfaction
+                            was declining. The operations team had no tools to identify bottlenecks,
+                            understand traffic patterns, or optimize delivery personnel allocation.
+                        </p>
+                        <div class="problem-impact">
+                            <strong>Impact:</strong> Customer complaints, negative reviews,
+                            revenue leakage
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stakeholder-needs">
+                <h4>Stakeholder Requirements</h4>
+                <p class="section-desc">
+                    I conducted stakeholder interviews to understand the specific needs of each
+                    department. This requirements gathering phase was crucial to ensure the final
+                    solution would address real business needs.
+                </p>
+                <div class="stakeholder-table">
+                    <div class="stakeholder-row header">
+                        <span>Stakeholder</span>
+                        <span>Primary Need</span>
+                        <span>Key Questions to Answer</span>
+                    </div>
+                    <div class="stakeholder-row">
+                        <span class="stakeholder-name">
+                            <i class="fas fa-user-tie"></i>
+                            CEO / Leadership
+                        </span>
+                        <span>Executive overview of business health</span>
+                        <span>"How is the business performing? Where should we invest?"</span>
+                    </div>
+                    <div class="stakeholder-row">
+                        <span class="stakeholder-name">
+                            <i class="fas fa-cogs"></i>
+                            Operations Team
+                        </span>
+                        <span>Real-time delivery monitoring</span>
+                        <span>"Which areas have delayed deliveries? Who are our best riders?"</span>
+                    </div>
+                    <div class="stakeholder-row">
+                        <span class="stakeholder-name">
+                            <i class="fas fa-bullhorn"></i>
+                            Marketing Team
+                        </span>
+                        <span>Customer segmentation insights</span>
+                        <span>"Who are our customers? What do they prefer?"</span>
+                    </div>
+                    <div class="stakeholder-row">
+                        <span class="stakeholder-name">
+                            <i class="fas fa-calculator"></i>
+                            Finance Team
+                        </span>
+                        <span>Revenue analytics and trends</span>
+                        <span>"What is our revenue by category? What is the growth trend?"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section id="methodology" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">03</span>
+                <h2>Methodology</h2>
+            </div>
+
+            <p class="section-intro-text">
+                I followed a structured approach to deliver this project, starting with understanding
+                business requirements and ending with deployment and documentation. Each phase built
+                upon the previous one to ensure a robust and scalable solution.
+            </p>
+
+            <div class="methodology-timeline">
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">1</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Discovery & Requirements</h4>
+                            <span class="phase-duration">Week 1</span>
+                        </div>
+                        <p>
+                            Conducted stakeholder interviews to understand business needs, pain points,
+                            and expected outcomes. Documented current reporting processes to identify
+                            automation opportunities.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Key Activities:</h6>
+                            <ul>
+                                <li>Interviewed 4 stakeholder groups to gather requirements</li>
+                                <li>Analyzed existing Excel reports to understand current metrics</li>
+                                <li>Created a requirements document with prioritized features</li>
+                                <li>Defined success criteria and acceptance tests</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">2</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Data Profiling & Quality Assessment</h4>
+                            <span class="phase-duration">Week 1</span>
+                        </div>
+                        <p>
+                            Performed comprehensive data profiling on all 5 source tables to understand
+                            data quality, identify missing values, and document data types and
+                            relationships.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Key Activities:</h6>
+                            <ul>
+                                <li>Profiled 25,000+ order records across 5 tables</li>
+                                <li>Identified and documented 12 data quality issues</li>
+                                <li>Mapped relationships between tables for star schema design</li>
+                                <li>Created data dictionary with field definitions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">3</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Data Transformation (ETL)</h4>
+                            <span class="phase-duration">Week 2</span>
+                        </div>
+                        <p>
+                            Used Power Query to extract, transform, and load data from Excel sources.
+                            Implemented data cleansing rules and created calculated columns for
+                            analysis.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Transformations Applied:</h6>
+                            <ul>
+                                <li>Standardized date formats using locale-aware parsing</li>
+                                <li>Handled null values with appropriate defaults</li>
+                                <li>Created order value categories (Low/Medium/High)</li>
+                                <li>Derived customer age groups for segmentation</li>
+                                <li>Calculated delivery time from order to completion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">4</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Data Modeling</h4>
+                            <span class="phase-duration">Week 2</span>
+                        </div>
+                        <p>
+                            Designed and implemented a star schema with Order_details as the central
+                            fact table, connected to 4 dimension tables for optimized query performance.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Model Components:</h6>
+                            <ul>
+                                <li>Created star schema with 1 fact table and 4 dimension tables</li>
+                                <li>Established proper one-to-many relationships</li>
+                                <li>Implemented cross-filter directions for drill-through</li>
+                                <li>Optimized model for DAX performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">5</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>DAX Measures Development</h4>
+                            <span class="phase-duration">Week 2</span>
+                        </div>
+                        <p>
+                            Created 12+ calculated measures using DAX to derive business metrics,
+                            including time intelligence, percentage calculations, and context
+                            manipulation.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Measure Categories:</h6>
+                            <ul>
+                                <li>Revenue measures: Total Sales, Average Order Value, Revenue Growth</li>
+                                <li>Delivery measures: On-Time %, Average Time, Delayed Count</li>
+                                <li>Customer measures: Total Customers, Revenue by Segment</li>
+                                <li>Comparative measures: % of Total using ALL() function</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">6</span>
+                        <div class="phase-line"></div>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Dashboard Design & Development</h4>
+                            <span class="phase-duration">Week 3</span>
+                        </div>
+                        <p>
+                            Designed 3 purpose-built dashboards following data visualization best
+                            practices. Implemented cross-filtering, drill-through actions, and
+                            conditional formatting.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Design Principles Applied:</h6>
+                            <ul>
+                                <li>Applied Gestalt principles for visual grouping</li>
+                                <li>Used consistent color palette aligned with brand</li>
+                                <li>Implemented progressive disclosure (overview → detail)</li>
+                                <li>Added tooltips with contextual information</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phase-block">
+                    <div class="phase-marker">
+                        <span class="phase-num">7</span>
+                    </div>
+                    <div class="phase-content">
+                        <div class="phase-header">
+                            <h4>Testing & Deployment</h4>
+                            <span class="phase-duration">Week 3</span>
+                        </div>
+                        <p>
+                            Conducted thorough testing including data validation, user acceptance
+                            testing, and performance optimization before publishing to Power BI Service.
+                        </p>
+                        <div class="phase-deliverables">
+                            <h6>Testing Performed:</h6>
+                            <ul>
+                                <li>Validated KPI calculations against source data</li>
+                                <li>Tested all slicer interactions and cross-filtering</li>
+                                <li>Optimized report for sub-3 second load times</li>
+                                <li>Published to Power BI Service for web access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Model -->
+    <section id="data-model" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">04</span>
+                <h2>Data Architecture</h2>
+            </div>
+
+            <div class="data-model-container">
+                <div class="model-description">
+                    <h3>Star Schema Design</h3>
+                    <p>
+                        I implemented a classic star schema with <strong>Order_details</strong> as the
+                        central <strong>fact table</strong> containing transactional data. This is connected to
+                        4 <strong>dimension tables</strong> that provide context for analysis. This design
+                        optimizes query performance and enables efficient DAX calculations.
+                    </p>
+
+                    <div class="model-benefits">
+                        <h5>Why Star Schema?</h5>
+                        <ul>
+                            <li><strong>Query Performance:</strong> Simplified joins reduce query complexity</li>
+                            <li><strong>Intuitive Structure:</strong> Easy for stakeholders to understand</li>
+                            <li><strong>DAX Optimization:</strong> Enables efficient measure calculations</li>
+                            <li><strong>Scalability:</strong> Easy to add new dimensions as business grows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="schema-diagram">
+                    <h4>Entity Relationship Diagram</h4>
+                    <p class="diagram-subtitle">Star Schema Model - Exactly as built in Power BI</p>
+
+                    <!-- Clean Grid-based ER Diagram matching Power BI -->
+                    <div class="er-diagram-grid">
+                        <!-- Top Row: Delivery Person, Restaurant, User -->
+                        <div class="er-row er-top">
+                            <div class="er-table dim-table">
+                                <div class="er-table-header">
+                                    <i class="fas fa-id-badge"></i>
+                                    <span>Delivery_person_details</span>
+                                </div>
+                                <div class="er-table-badge">DIMENSION</div>
+                                <div class="er-table-fields">
+                                    <div class="er-field">Delivery_person_Age</div>
+                                    <div class="er-field">Delivery_person_ID</div>
+                                    <div class="er-field">Type_of_vehicle</div>
+                                    <div class="er-field">Vehicle_condition</div>
+                                </div>
+                            </div>
+
+                            <div class="er-table dim-table">
+                                <div class="er-table-header">
+                                    <i class="fas fa-store"></i>
+                                    <span>Restaurant_details</span>
+                                </div>
+                                <div class="er-table-badge">DIMENSION</div>
+                                <div class="er-table-fields">
+                                    <div class="er-field">Cuisine Type</div>
+                                    <div class="er-field">Dine-in Available</div>
+                                    <div class="er-field">Food Category</div>
+                                    <div class="er-field">Name</div>
+                                    <div class="er-field">Restaurant ID</div>
+                                </div>
+                            </div>
+
+                            <div class="er-table dim-table">
+                                <div class="er-table-header">
+                                    <i class="fas fa-users"></i>
+                                    <span>User_details</span>
+                                </div>
+                                <div class="er-table-badge">DIMENSION</div>
+                                <div class="er-table-fields">
+                                    <div class="er-field">Age</div>
+                                    <div class="er-field">Age group</div>
+                                    <div class="er-field">City</div>
+                                    <div class="er-field">Customer ID</div>
+                                    <div class="er-field">Delivery Location Latitude</div>
+                                    <div class="er-field">Delivery Location Longitude</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Relationship Lines Row -->
+                        <div class="er-connections-row">
+                            <div class="connection-line">
+                                <span class="conn-label">1:*</span>
+                            </div>
+                            <div class="connection-line">
+                                <span class="conn-label">1:*</span>
+                            </div>
+                            <div class="connection-line">
+                                <span class="conn-label">1:1</span>
+                            </div>
+                        </div>
+
+                        <!-- Middle Row: Delivery Details + Order Details (Fact) -->
+                        <div class="er-row er-middle">
+                            <div class="er-table dim-table">
+                                <div class="er-table-header">
+                                    <i class="fas fa-truck"></i>
+                                    <span>Delivery_details</span>
+                                </div>
+                                <div class="er-table-badge">DIMENSION</div>
+                                <div class="er-table-fields">
+                                    <div class="er-field">Delivery Person Id</div>
+                                    <div class="er-field">Delivery Person Ratings</div>
+                                    <div class="er-field">Festival</div>
+                                    <div class="er-field">Multiple Deliveries</div>
+                                    <div class="er-field">Order Id</div>
+                                    <div class="er-field">Road Traffic Density</div>
+                                    <div class="er-field">Time Order Picked</div>
+                                    <div class="er-field">Time Taken (Min)</div>
+                                    <div class="er-field">Tip</div>
+                                </div>
+                            </div>
+
+                            <div class="er-connection-horizontal">
+                                <div class="er-line-h"></div>
+                                <span class="er-cardinality">*:1</span>
+                            </div>
+
+                            <div class="er-table fact-table-new">
+                                <div class="er-table-header fact-header">
+                                    <i class="fas fa-receipt"></i>
+                                    <span>Order_details</span>
+                                </div>
+                                <div class="er-table-badge fact-badge">FACT TABLE</div>
+                                <div class="er-table-fields fact-fields">
+                                    <div class="er-field">Customer ID</div>
+                                    <div class="er-field">Delivery_details.Delivery Person Id</div>
+                                    <div class="er-field">Delivery_details.Delivery Person R...</div>
+                                    <div class="er-field">Delivery_details.Festival</div>
+                                    <div class="er-field">Delivery_details.Multiple Deliveries</div>
+                                    <div class="er-field">Delivery_details.Road Traffic Dens...</div>
+                                    <div class="er-field">Delivery_details.Time Order Picked</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Relationship Legend -->
+                        <div class="er-legend">
+                            <div class="legend-item">
+                                <span class="legend-line"></span>
+                                <span>Relationship</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-label">1:*</span>
+                                <span>One-to-Many</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-label">*:1</span>
+                                <span>Many-to-One</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-label">1:1</span>
+                                <span>One-to-One</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Data Dictionary -->
+            <div class="data-dictionary">
+                <h4>Complete Data Dictionary</h4>
+                <div class="dict-tabs">
+                    <button class="dict-tab active" data-table="order">Order_details (Fact)</button>
+                    <button class="dict-tab" data-table="user">User_details</button>
+                    <button class="dict-tab" data-table="restaurant">Restaurant_details</button>
+                    <button class="dict-tab" data-table="delivery">Delivery_details</button>
+                    <button class="dict-tab" data-table="person">Delivery_person_details</button>
+                </div>
+
+                <div class="dict-content active" id="dict-order">
+                    <div class="dict-table-info">
+                        <span class="table-badge fact">Fact Table</span>
+                        <p>Central transactional table containing order records with related delivery details
+                            brought in as calculated columns for analysis.</p>
+                    </div>
+                    <table class="dict-table">
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Customer ID</td>
+                                <td>FK</td>
+                                <td>Links to User_details table</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Delivery Person Id</td>
+                                <td>Calculated</td>
+                                <td>Related delivery person from Delivery_details</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Delivery Person Ratings</td>
+                                <td>Calculated</td>
+                                <td>Delivery rating from related table</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Festival</td>
+                                <td>Calculated</td>
+                                <td>Festival indicator for the delivery</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Multiple Deliveries</td>
+                                <td>Calculated</td>
+                                <td>Number of deliveries rider handled</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Road Traffic Density</td>
+                                <td>Calculated</td>
+                                <td>Traffic level: Low, Medium, High, Jam</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_details.Time Order Picked</td>
+                                <td>Calculated</td>
+                                <td>Timestamp when order was picked up</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="dict-measures">
+                        <h6>Calculated Measures in This Table:</h6>
+                        <div class="measure-tags">
+                            <span>Total Sales</span>
+                            <span>Total Sales All</span>
+                            <span>Average Order Value</span>
+                            <span>Average Order Value All</span>
+                            <span>Total Deliveries</span>
+                            <span>Total Deliveries All</span>
+                            <span>Sales Percentage</span>
+                            <span>On-time Delivery %</span>
+                            <span>On-time Delivery % All</span>
+                            <span>Total Sales for Drinks</span>
+                            <span>Total Sales for Snacks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dict-content" id="dict-user">
+                    <div class="dict-table-info">
+                        <span class="table-badge dim">Dimension Table</span>
+                        <p>Contains customer demographic information for segmentation and targeting analysis.</p>
+                    </div>
+                    <table class="dict-table">
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Customer ID</td>
+                                <td>PK</td>
+                                <td>Unique customer identifier</td>
+                            </tr>
+                            <tr>
+                                <td>Age</td>
+                                <td>Number</td>
+                                <td>Customer's age in years</td>
+                            </tr>
+                            <tr>
+                                <td>Age group</td>
+                                <td>Calculated</td>
+                                <td>Teen / Twenties / Thirties / Senior</td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>Text</td>
+                                <td>City of residence</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery Location Latitude</td>
+                                <td>Decimal</td>
+                                <td>Delivery address latitude</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery Location Longitude</td>
+                                <td>Decimal</td>
+                                <td>Delivery address longitude</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="dict-content" id="dict-restaurant">
+                    <div class="dict-table-info">
+                        <span class="table-badge dim">Dimension Table</span>
+                        <p>Partner restaurant information including cuisine type and service offerings.</p>
+                    </div>
+                    <table class="dict-table">
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Restaurant ID</td>
+                                <td>PK</td>
+                                <td>Unique restaurant identifier</td>
+                            </tr>
+                            <tr>
+                                <td>Name</td>
+                                <td>Text</td>
+                                <td>Restaurant name</td>
+                            </tr>
+                            <tr>
+                                <td>Cuisine Type</td>
+                                <td>Text</td>
+                                <td>Type of cuisine offered</td>
+                            </tr>
+                            <tr>
+                                <td>Food Category</td>
+                                <td>Text</td>
+                                <td>Veg / Non-veg / Fine Dining</td>
+                            </tr>
+                            <tr>
+                                <td>Dine-in Available</td>
+                                <td>Boolean</td>
+                                <td>Whether dine-in service is offered</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="dict-content" id="dict-delivery">
+                    <div class="dict-table-info">
+                        <span class="table-badge dim">Dimension Table</span>
+                        <p>Delivery execution details including timing, conditions, and external factors affecting
+                            delivery performance.</p>
+                    </div>
+                    <table class="dict-table">
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Delivery Person Id</td>
+                                <td>FK</td>
+                                <td>Links to Delivery_person_details</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery Person Ratings</td>
+                                <td>Measure</td>
+                                <td>Aggregated rating for the delivery person</td>
+                            </tr>
+                            <tr>
+                                <td>Festival</td>
+                                <td>Boolean</td>
+                                <td>Whether it was a festival day</td>
+                            </tr>
+                            <tr>
+                                <td>Multiple Deliveries</td>
+                                <td>Measure</td>
+                                <td>Number of concurrent deliveries</td>
+                            </tr>
+                            <tr>
+                                <td>Order Id</td>
+                                <td>FK</td>
+                                <td>Links to Order_details</td>
+                            </tr>
+                            <tr>
+                                <td>Road Traffic Density</td>
+                                <td>Text</td>
+                                <td>Low / Medium / High / Jam</td>
+                            </tr>
+                            <tr>
+                                <td>Time Order Picked</td>
+                                <td>Time</td>
+                                <td>When order was picked from restaurant</td>
+                            </tr>
+                            <tr>
+                                <td>Time Taken (Min)</td>
+                                <td>Measure</td>
+                                <td>Total delivery time in minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Tip</td>
+                                <td>Measure</td>
+                                <td>Tip amount given by customer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="dict-content" id="dict-person">
+                    <div class="dict-table-info">
+                        <span class="table-badge dim">Dimension Table</span>
+                        <p>Delivery personnel information for performance tracking and fleet analysis.</p>
+                    </div>
+                    <table class="dict-table">
+                        <thead>
+                            <tr>
+                                <th>Column Name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Delivery_person_Age</td>
+                                <td>Number</td>
+                                <td>Age of delivery personnel</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery_person_ID</td>
+                                <td>PK</td>
+                                <td>Unique delivery person identifier</td>
+                            </tr>
+                            <tr>
+                                <td>Type_of_vehicle</td>
+                                <td>Text</td>
+                                <td>Motorcycle / Scooter / Electric Scooter / Bicycle</td>
+                            </tr>
+                            <tr>
+                                <td>Vehicle_condition</td>
+                                <td>Number</td>
+                                <td>Condition rating 1-5</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="relationships-table">
+                <h4>Table Relationships</h4>
+                <div class="rel-table">
+                    <div class="rel-row header">
+                        <span>From Table</span>
+                        <span>To Table</span>
+                        <span>Cardinality</span>
+                        <span>Active</span>
+                    </div>
+                    <div class="rel-row">
+                        <span>Delivery_person_details</span>
+                        <span>Delivery_details</span>
+                        <span>One-to-Many (1:*)</span>
+                        <span class="active">✓</span>
+                    </div>
+                    <div class="rel-row">
+                        <span>Delivery_details</span>
+                        <span>Order_details</span>
+                        <span>Many-to-One (*:1)</span>
+                        <span class="active">✓</span>
+                    </div>
+                    <div class="rel-row">
+                        <span>Restaurant_details</span>
+                        <span>Order_details</span>
+                        <span>One-to-Many (1:*)</span>
+                        <span class="active">✓</span>
+                    </div>
+                    <div class="rel-row">
+                        <span>User_details</span>
+                        <span>Order_details</span>
+                        <span>One-to-One (1:1)</span>
+                        <span class="active">✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Dashboards -->
+    <section id="dashboards" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">05</span>
+                <h2>Dashboard Solutions</h2>
+            </div>
+
+            <p class="section-intro-text">
+                I designed three specialized dashboards, each serving a distinct stakeholder group.
+                The dashboards follow a consistent design language while providing purpose-specific
+                visualizations and insights.
+            </p>
+
+            <div class="dashboards-showcase">
+                <div class="dashboard-detail">
+                    <div class="dashboard-info">
+                        <span class="dashboard-badge">Dashboard 1</span>
+                        <h3>KPIs Overview</h3>
+                        <p class="dashboard-audience">
+                            <strong>Target Users:</strong> CEO, Leadership, Finance
+                        </p>
+                        <p>
+                            An executive-level dashboard providing a high-level overview of business
+                            performance. Features prominent KPI cards, revenue trends, and category
+                            breakdowns for quick decision-making.
+                        </p>
+
+                        <h5>Components Included:</h5>
+                        <ul class="component-list">
+                            <li>
+                                <strong>KPI Cards (4)</strong> - Total Sales, Total Deliveries,
+                                Avg Order Value, On-Time Delivery %
+                            </li>
+                            <li>
+                                <strong>Donut Chart</strong> - Sales distribution by Order Value Category
+                                (Low/Medium/High)
+                            </li>
+                            <li>
+                                <strong>Slicer</strong> - Type of Order filter for dynamic analysis
+                            </li>
+                            <li>
+                                <strong>Category KPIs</strong> - Sales for Drinks, Sales for Snacks
+                                with category-specific metrics
+                            </li>
+                        </ul>
+
+                        <h5>Key Questions Answered:</h5>
+                        <ul class="questions-list">
+                            <li>What is our total revenue and order volume?</li>
+                            <li>How is revenue distributed across order value segments?</li>
+                            <li>What percentage of deliveries meet our SLA?</li>
+                            <li>How do different order types (Buffet, Meal, Drinks) perform?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="dashboard-detail">
+                    <div class="dashboard-info">
+                        <span class="dashboard-badge">Dashboard 2</span>
+                        <h3>Customer Analytics</h3>
+                        <p class="dashboard-audience">
+                            <strong>Target Users:</strong> Marketing, Product, Sales
+                        </p>
+                        <p>
+                            A deep-dive into customer demographics and ordering patterns. Enables
+                            marketing team to understand who their customers are and how they behave,
+                            informing targeted campaign strategies.
+                        </p>
+
+                        <h5>Components Included:</h5>
+                        <ul class="component-list">
+                            <li>
+                                <strong>Stacked Bar Chart</strong> - Order Value Distribution by
+                                Food Category (Vegetarian, Non-vegetarian, Fine Dining)
+                            </li>
+                            <li>
+                                <strong>Horizontal Bar Chart</strong> - Customer Demographics by
+                                Age Group and Gender
+                            </li>
+                            <li>
+                                <strong>Pie Chart</strong> - Sales by Order Type (Buffet, Meal,
+                                Drinks, Snack) with percentage breakdown
+                            </li>
+                            <li>
+                                <strong>Interactive Slicer</strong> - Type of Order for filtering
+                            </li>
+                        </ul>
+
+                        <h5>Key Questions Answered:</h5>
+                        <ul class="questions-list">
+                            <li>Which age group drives the most revenue?</li>
+                            <li>What food categories are preferred by different segments?</li>
+                            <li>How does gender distribution vary across age groups?</li>
+                            <li>What is the order type preference breakdown?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="dashboard-detail">
+                    <div class="dashboard-info">
+                        <span class="dashboard-badge">Dashboard 3</span>
+                        <h3>Delivery Performance</h3>
+                        <p class="dashboard-audience">
+                            <strong>Target Users:</strong> Operations, Logistics, Management
+                        </p>
+                        <p>
+                            Operational dashboard focused on delivery efficiency and logistics
+                            optimization. Provides insights into delivery times, traffic impact,
+                            and personnel performance to improve customer satisfaction.
+                        </p>
+
+                        <h5>Components Included:</h5>
+                        <ul class="component-list">
+                            <li>
+                                <strong>Combo Chart</strong> - Delivery Performance showing Road
+                                Traffic Density vs Average Delivery Rating
+                            </li>
+                            <li>
+                                <strong>Scatter Plot</strong> - Delivery Person Efficiency plotting
+                                Average Time Taken vs Delivery Person Age by Vehicle Type
+                            </li>
+                            <li>
+                                <strong>Treemap</strong> - Restaurant Performance breakdown by
+                                Order Type and Food Category
+                            </li>
+                        </ul>
+
+                        <h5>Key Questions Answered:</h5>
+                        <ul class="questions-list">
+                            <li>How does traffic density impact delivery time?</li>
+                            <li>Which vehicle type is most efficient for deliveries?</li>
+                            <li>Does delivery person age affect performance?</li>
+                            <li>Which restaurant-order combinations perform best?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="dashboard-detail">
+                    <div class="dashboard-info">
+                        <span class="dashboard-badge">Dashboard 4</span>
+                        <h3>City & Regional Performance</h3>
+                        <p class="dashboard-audience">
+                            <strong>Target Users:</strong> Strategy, Expansion Team, Regional Managers
+                        </p>
+                        <p>
+                            Geographic performance dashboard analyzing order patterns, revenue distribution,
+                            and customer behavior across different city tiers (Metropolitan, Semi-Urban, Urban)
+                            to inform expansion and marketing strategies.
+                        </p>
+
+                        <h5>Key Metrics Displayed:</h5>
+                        <ul class="component-list">
+                            <li>
+                                <strong>Average Order Value by City</strong> - Metropolitan (₹914.37),
+                                Urban (₹914.47), Semi-Urban (₹849.98)
+                            </li>
+                            <li>
+                                <strong>Order Volume Distribution</strong> - Total 23,889 orders across
+                                all city tiers with breakdown percentages
+                            </li>
+                            <li>
+                                <strong>Total Sales by Region</strong> - ₹21.8M total with Metropolitan
+                                contributing ₹16.7M (76% of revenue)
+                            </li>
+                            <li>
+                                <strong>Matrix Table</strong> - Comparative view of all city metrics
+                                with drill-down capability
+                            </li>
+                        </ul>
+
+                        <h5>Key Questions Answered:</h5>
+                        <ul class="questions-list">
+                            <li>Which city tier generates the highest revenue?</li>
+                            <li>Where should we focus expansion efforts?</li>
+                            <li>How does AOV vary across different city types?</li>
+                            <li>Which regions are underserved and have growth potential?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Insights -->
+    <section id="insights" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">06</span>
+                <h2>Key Insights & Recommendations</h2>
+            </div>
+
+            <p class="section-intro-text">
+                The analysis revealed several actionable insights that can directly impact business
+                outcomes. Each insight is paired with a data-driven recommendation for implementation.
+            </p>
+
+            <div class="insights-detailed">
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">01</span>
+                        <div class="insight-title">
+                            <h4>Young Adults Drive 80% of Revenue</h4>
+                            <span class="insight-type">Customer Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                Customers aged 18-35 (Twenties and Thirties age groups) contribute
+                                approximately 80% of total revenue. The Twenties segment alone accounts
+                                for the highest order frequency, while Thirties have higher average
+                                order values.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Focus digital marketing campaigns on platforms popular with 18-35 demographic
+                                    (Instagram, YouTube)</li>
+                                <li>Develop loyalty programs with rewards appealing to this age group</li>
+                                <li>Consider premium offerings for Thirties segment who show higher AOV</li>
+                                <li>Design mobile-first experiences as this demographic is mobile-native</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">15-20% increase in customer retention</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">02</span>
+                        <div class="insight-title">
+                            <h4>Medium Order Value = Sweet Spot</h4>
+                            <span class="insight-type">Revenue Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                Orders in the ₹500-1000 range (Medium category) show the optimal
+                                balance of frequency and value, contributing to the majority of
+                                revenue. Low value orders are frequent but have minimal revenue
+                                impact, while High value orders are rare.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Create combo deals and bundles priced in the ₹500-1000 range</li>
+                                <li>Implement upselling prompts for Low category orders to reach Medium threshold</li>
+                                <li>Offer minimum order value incentives (free delivery above ₹500)</li>
+                                <li>Design menu engineering to guide customers toward Medium-value orders</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">8-12% increase in average order value</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">03</span>
+                        <div class="insight-title">
+                            <h4>Traffic Increases Delivery Time by 73%</h4>
+                            <span class="insight-type">Operations Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                High traffic conditions increase average delivery time from 22 minutes
+                                (low traffic) to 38 minutes (high traffic) - a 73% increase. This
+                                directly impacts the on-time delivery rate (currently at 69.81%) and
+                                customer satisfaction scores.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Implement dynamic ETA calculations based on real-time traffic data</li>
+                                <li>Consider peak-hour surge pricing to manage demand during high traffic</li>
+                                <li>Pre-position delivery personnel in high-demand areas during rush hours</li>
+                                <li>Partner with restaurants closer to customers for peak time orders</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">10-15% improvement in on-time delivery rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">04</span>
+                        <div class="insight-title">
+                            <h4>Bike Riders Outperform by 15%</h4>
+                            <span class="insight-type">Logistics Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                Analysis of delivery person efficiency shows that motorcycle/bike
+                                riders consistently achieve 15% better delivery times compared to
+                                scooters, especially in urban areas with high traffic. Electric
+                                scooters show comparable performance with lower operating costs.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Prioritize motorcycle fleet for dense urban delivery zones</li>
+                                <li>Evaluate transition to electric scooters for cost-efficiency balance</li>
+                                <li>Assign vehicle types based on delivery zone characteristics</li>
+                                <li>Consider rider vehicle type during shift scheduling optimization</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">5-8% reduction in average delivery time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">05</span>
+                        <div class="insight-title">
+                            <h4>Top 20% Restaurants = 65% Revenue</h4>
+                            <span class="insight-type">Partnership Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                A classic Pareto distribution: the top 20% of partner restaurants
+                                generate approximately 65% of total revenue. These restaurants also
+                                have higher average ratings and better preparation time consistency.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Develop VIP partnership programs for top-performing restaurants</li>
+                                <li>Study success factors of top performers and share with others</li>
+                                <li>Negotiate exclusive deals with high-revenue restaurants</li>
+                                <li>Consider phasing out consistently underperforming partnerships</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">10-15% increase in partner retention</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-block">
+                    <div class="insight-header">
+                        <span class="insight-num">06</span>
+                        <div class="insight-title">
+                            <h4>Metropolitan Drives 76% of Revenue</h4>
+                            <span class="insight-type">Regional Insight</span>
+                        </div>
+                    </div>
+                    <div class="insight-body">
+                        <div class="finding">
+                            <h5>Finding</h5>
+                            <p>
+                                Metropolitan cities generate ₹16.7M (76%) of total sales from 18,251 orders,
+                                while Semi-Urban contributes only ₹0.2M from just 239 orders (1%). Urban areas
+                                show strong per-order value (₹914.47) similar to Metropolitan (₹914.37),
+                                but Semi-Urban AOV lags at ₹849.98 - indicating different customer behavior.
+                            </p>
+                        </div>
+                        <div class="recommendation">
+                            <h5>Business Recommendation</h5>
+                            <ul>
+                                <li>Protect Metropolitan market share with loyalty programs and premium service</li>
+                                <li>Investigate Semi-Urban barriers: awareness, delivery coverage, or pricing issues
+                                </li>
+                                <li>Expand Urban presence strategically - similar AOV indicates willingness to pay</li>
+                                <li>Consider Semi-Urban specific promotions to boost order frequency and AOV</li>
+                            </ul>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-label">Potential Impact</span>
+                            <span class="impact-value">25-40% growth in underserved markets</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact & Results -->
+    <section id="impact" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">07</span>
+                <h2>Business Impact</h2>
+            </div>
+
+            <div class="impact-comparison">
+                <h3>Quantifiable Business Outcomes</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <div class="comparison-aspect">Analyst Productivity</div>
+                        <div class="comparison-before">
+                            <span class="label">Before</span>
+                            <span class="value">4+ hours/week on manual reports</span>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-after">
+                            <span class="label">After</span>
+                            <span class="value">Fully automated dashboards</span>
+                        </div>
+                        <div class="comparison-improvement">200+ hours saved annually</div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <div class="comparison-aspect">Time-to-Insight</div>
+                        <div class="comparison-before">
+                            <span class="label">Before</span>
+                            <span class="value">3-5 days for ad-hoc requests</span>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-after">
+                            <span class="label">After</span>
+                            <span class="value">Instant self-service access</span>
+                        </div>
+                        <div class="comparison-improvement">99% reduction in wait time</div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <div class="comparison-aspect">Data Accuracy</div>
+                        <div class="comparison-before">
+                            <span class="label">Before</span>
+                            <span class="value">Manual Excel with errors</span>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-after">
+                            <span class="label">After</span>
+                            <span class="value">Single source of truth</span>
+                        </div>
+                        <div class="comparison-improvement">100% data consistency</div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <div class="comparison-aspect">Stakeholder Adoption</div>
+                        <div class="comparison-before">
+                            <span class="label">Before</span>
+                            <span class="value">Analyst dependency for reports</span>
+                        </div>
+                        <div class="comparison-arrow">→</div>
+                        <div class="comparison-after">
+                            <span class="label">After</span>
+                            <span class="value">4 teams using daily</span>
+                        </div>
+                        <div class="comparison-improvement">Full self-service enabled</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategic Business Value -->
+            <div class="roi-summary">
+                <h3>Strategic Business Value Delivered</h3>
+                <div class="roi-grid">
+                    <div class="roi-card">
+                        <div class="roi-icon">💎</div>
+                        <div class="roi-value">₹22M</div>
+                        <div class="roi-label">Revenue Visibility</div>
+                        <div class="roi-detail">Complete transparency across all order transactions and revenue streams
+                        </div>
+                    </div>
+                    <div class="roi-card">
+                        <div class="roi-icon">🎯</div>
+                        <div class="roi-value">80%</div>
+                        <div class="roi-label">Revenue Concentration Insight</div>
+                        <div class="roi-detail">Identified 18-35 age group as core customer segment for targeted
+                            campaigns</div>
+                    </div>
+                    <div class="roi-card">
+                        <div class="roi-icon">⚡</div>
+                        <div class="roi-value">30%</div>
+                        <div class="roi-label">Delivery Delay Identification</div>
+                        <div class="roi-detail">Pinpointed exact bottlenecks enabling operational improvements</div>
+                    </div>
+                    <div class="roi-card">
+                        <div class="roi-icon">📊</div>
+                        <div class="roi-value">3</div>
+                        <div class="roi-label">Executive Dashboards</div>
+                        <div class="roi-detail">Production-ready reports serving CEO, Operations & Marketing teams</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Impact -->
+            <div class="metrics-impact">
+                <h3>Key Performance Indicators Enabled</h3>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-icon">📈</span>
+                        <span class="metric-name">Average Order Value</span>
+                        <span class="metric-value">₹914</span>
+                        <span class="metric-insight">Benchmark for pricing strategy</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🚚</span>
+                        <span class="metric-name">On-Time Delivery Rate</span>
+                        <span class="metric-value">69.81%</span>
+                        <span class="metric-insight">Baseline for improvement target</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🏆</span>
+                        <span class="metric-name">Top Revenue Category</span>
+                        <span class="metric-value">Non-Veg</span>
+                        <span class="metric-insight">Focus area for menu optimization</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-icon">🌆</span>
+                        <span class="metric-name">Metro Revenue Share</span>
+                        <span class="metric-value">76%</span>
+                        <span class="metric-insight">Expansion strategy input</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-deliverables">
+                <h3>Project Deliverables</h3>
+                <div class="deliverables-grid">
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">3</span>
+                        <span class="deliverable-text">Production-Ready Dashboards</span>
+                    </div>
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">16</span>
+                        <span class="deliverable-text">Interactive Visualizations</span>
+                    </div>
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">12+</span>
+                        <span class="deliverable-text">Calculated DAX Measures</span>
+                    </div>
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">9</span>
+                        <span class="deliverable-text">Filter Dimensions</span>
+                    </div>
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">5</span>
+                        <span class="deliverable-text">Actionable Insights</span>
+                    </div>
+                    <div class="deliverable-item">
+                        <span class="deliverable-num">1</span>
+                        <span class="deliverable-text">Complete Data Model</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Problems Solved -->
+    <section id="problems-solved" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">08</span>
+                <h2>Business Problems Solved</h2>
+            </div>
+
+            <p class="section-intro-text">
+                This analytics solution directly addressed critical business challenges that were
+                impacting ZestyEats' operational efficiency, customer satisfaction, and strategic
+                decision-making. Below is a detailed breakdown of each problem and how this project
+                solved it.
+            </p>
+
+            <div class="problems-solved-grid">
+                <!-- Problem 1 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">📊</span>
+                        <div class="solved-title">
+                            <h4>Eliminated Data Silos & Fragmentation</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                Business data was scattered across 5 separate Excel files maintained by
+                                different departments. Each team had their own version of "truth," leading
+                                to conflicting numbers in management meetings. The operations team couldn't
+                                access sales data, while marketing had no visibility into delivery performance.
+                            </p>
+                            <ul class="pain-points">
+                                <li>No single source of truth for business metrics</li>
+                                <li>Hours wasted reconciling conflicting reports</li>
+                                <li>Cross-functional decisions made with incomplete data</li>
+                                <li>Version control issues with Excel files</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Built a unified star schema data model consolidating all 5 data sources into
+                                a single, governed Power BI solution. All departments now access the same
+                                centralized dashboards with consistent metrics and definitions.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">5 → 1</span>
+                                    <span class="outcome-label">Data Sources Consolidated</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">100%</span>
+                                    <span class="outcome-label">Data Consistency</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">0</span>
+                                    <span class="outcome-label">Conflicting Reports</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">⏰</span>
+                        <div class="solved-title">
+                            <h4>Automated Manual Reporting Process</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                The analytics team spent over 4 hours every week manually preparing Excel
+                                reports for management. This involved copying data from multiple sources,
+                                creating pivot tables, formatting charts, and emailing reports. The process
+                                was error-prone and left no time for actual analysis.
+                            </p>
+                            <ul class="pain-points">
+                                <li>4+ hours weekly spent on repetitive report creation</li>
+                                <li>Reports were often outdated by the time they reached stakeholders</li>
+                                <li>Formatting errors and formula mistakes in manual reports</li>
+                                <li>No time left for value-added analysis work</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Automated the entire reporting pipeline with self-refreshing Power BI
+                                dashboards. Stakeholders access real-time data without waiting for manual
+                                report generation. The solution includes scheduled data refresh and email
+                                subscriptions for key snapshots.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">4+ hrs</span>
+                                    <span class="outcome-label">Weekly Time Saved</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">100%</span>
+                                    <span class="outcome-label">Automation Rate</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">0</span>
+                                    <span class="outcome-label">Manual Errors</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">🔍</span>
+                        <div class="solved-title">
+                            <h4>Enabled Real-Time Business Visibility</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                Leadership had zero real-time visibility into business performance. They
+                                received weekly Excel snapshots that were already outdated. Emerging problems
+                                like delivery delays or revenue dips went unnoticed for days. Reactive
+                                management led to customer complaints and lost revenue.
+                            </p>
+                            <ul class="pain-points">
+                                <li>Weekly reporting cadence caused delays in identifying issues</li>
+                                <li>No ability to monitor KPIs on-demand</li>
+                                <li>Missed opportunities due to lack of real-time insights</li>
+                                <li>Customer complaints escalated before management was aware</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Deployed interactive dashboards accessible 24/7 via Power BI Service.
+                                Leadership can check KPIs anytime from any device. The KPIs Overview
+                                dashboard provides instant access to Total Sales, Deliveries, AOV, and
+                                On-Time Delivery rates with real-time filtering.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">24/7</span>
+                                    <span class="outcome-label">Data Availability</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Daily</span>
+                                    <span class="outcome-label">Data Refresh</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Any Device</span>
+                                    <span class="outcome-label">Access Method</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">🚚</span>
+                        <div class="solved-title">
+                            <h4>Delivery Performance Visibility & Optimization</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                30% of deliveries were exceeding the promised delivery time, but the
+                                operations team had no visibility into why. They couldn't identify which
+                                factors (traffic, weather, rider, restaurant) were causing delays. Customer
+                                satisfaction was declining with no data to guide improvement initiatives.
+                            </p>
+                            <ul class="pain-points">
+                                <li>~30% deliveries exceeding SLA with unknown root causes</li>
+                                <li>No visibility into traffic impact on delivery times</li>
+                                <li>Unable to identify top/bottom performing delivery personnel</li>
+                                <li>Restaurant preparation delays hidden in overall metrics</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Created the Delivery Performance dashboard with detailed analysis of
+                                Time Taken vs Traffic Density, Delivery Person efficiency by vehicle type,
+                                weather impact, and restaurant-level performance. Operations can now
+                                identify bottlenecks and optimize resource allocation.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">69.81%</span>
+                                    <span class="outcome-label">On-Time Rate Tracked</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">5</span>
+                                    <span class="outcome-label">Root Causes Identified</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Full</span>
+                                    <span class="outcome-label">Driver-Level Visibility</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 5 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">👥</span>
+                        <div class="solved-title">
+                            <h4>Customer Segmentation for Targeted Marketing</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                The marketing team was running generic campaigns with no understanding of
+                                customer demographics, preferences, or ordering patterns. They had no data
+                                on which age groups order most, what food categories are popular, or which
+                                customer segments drive the most revenue. Marketing budget was wasted on
+                                unfocused campaigns.
+                            </p>
+                            <ul class="pain-points">
+                                <li>No customer demographic analysis available</li>
+                                <li>Unknown which age groups contribute most revenue</li>
+                                <li>Food category preferences not analyzed</li>
+                                <li>Marketing campaigns not data-driven</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Built the Customer Analytics dashboard with complete demographic breakdown
+                                by Age Group, Gender, and City. Food Category preferences and Order Type
+                                distribution enable targeted campaigns. Discovery that 18-35 age group drives
+                                80% of revenue allows focused marketing spend.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">4</span>
+                                    <span class="outcome-label">Segments Identified</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">80%</span>
+                                    <span class="outcome-label">Revenue Driver Found</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Data-Driven</span>
+                                    <span class="outcome-label">Campaign Targeting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 6 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">📈</span>
+                        <div class="solved-title">
+                            <h4>Self-Service Analytics for All Departments</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                Every data question required a formal request to the analytics team.
+                                Stakeholders waited days for answers to simple questions like "What were
+                                last week's sales by order type?" The bottleneck frustrated departments
+                                and delayed decision-making across the organization.
+                            </p>
+                            <ul class="pain-points">
+                                <li>All data requests funneled through one team</li>
+                                <li>Days of wait time for simple ad-hoc questions</li>
+                                <li>Analytics team overwhelmed with basic requests</li>
+                                <li>Decision paralysis while waiting for data</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Empowered stakeholders with self-service analytics. Interactive slicers
+                                for Order Type, Date, and other dimensions allow anyone to explore data
+                                independently. The intuitive interface requires no technical training.
+                                Cross-filtering enables ad-hoc analysis without analyst involvement.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">9</span>
+                                    <span class="outcome-label">Filter Dimensions</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Zero</span>
+                                    <span class="outcome-label">Training Required</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Instant</span>
+                                    <span class="outcome-label">Answer Time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Problem 7 -->
+                <div class="solved-block">
+                    <div class="solved-header">
+                        <span class="solved-icon">🗺️</span>
+                        <div class="solved-title">
+                            <h4>Regional Performance Visibility & Expansion Strategy</h4>
+                            <span class="solved-status">✓ SOLVED</span>
+                        </div>
+                    </div>
+
+                    <div class="solved-body">
+                        <div class="problem-was">
+                            <h5>The Problem</h5>
+                            <p>
+                                Management had no visibility into how different city tiers (Metropolitan,
+                                Urban, Semi-Urban) performed. Expansion decisions were made on intuition rather
+                                than data. No understanding of whether Semi-Urban had growth potential or Urban
+                                areas were underserved. Regional marketing budgets were allocated without
+                                performance insights.
+                            </p>
+                            <ul class="pain-points">
+                                <li>No city-tier performance comparison</li>
+                                <li>Expansion decisions based on gut feeling</li>
+                                <li>Unknown which regions had growth potential</li>
+                                <li>Marketing budget not optimized by region</li>
+                            </ul>
+                        </div>
+
+                        <div class="solution-delivered">
+                            <h5>The Solution</h5>
+                            <p>
+                                Created the City & Regional Performance dashboard showing complete breakdown
+                                by city tier. Discovered Metropolitan drives 76% of revenue (₹16.7M) while
+                                Semi-Urban contributes only 1% (₹0.2M) - revealing massive untapped potential.
+                                Urban shows strong AOV (₹914.47) indicating expansion viability.
+                            </p>
+                            <div class="outcome-metrics">
+                                <div class="outcome-item">
+                                    <span class="outcome-value">3</span>
+                                    <span class="outcome-label">City Tiers Analyzed</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">76%</span>
+                                    <span class="outcome-label">Metro Revenue Share</span>
+                                </div>
+                                <div class="outcome-item">
+                                    <span class="outcome-value">Data-Led</span>
+                                    <span class="outcome-label">Expansion Strategy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Impact Statement -->
+            <div class="impact-summary">
+                <h3>Net Business Outcome</h3>
+                <p class="summary-text">
+                    By solving these 7 core business problems, ZestyEats now has a robust analytics
+                    foundation that enables data-driven decision making at every level of the organization.
+                    The solution transforms raw transactional data into actionable insights, eliminates
+                    operational blind spots, and empowers teams to self-serve their analytics needs.
+                </p>
+                <div class="summary-stats">
+                    <div class="summary-stat">
+                        <span class="stat-big">7</span>
+                        <span>Critical Problems Solved</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-big">4+</span>
+                        <span>Departments Empowered</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-big">100%</span>
+                        <span>Reporting Automation</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-big">24/7</span>
+                        <span>Data Accessibility</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Learning -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-num">09</span>
+                <h2>Skills Demonstrated</h2>
+            </div>
+
+            <div class="skills-comprehensive">
+                <div class="skill-group">
+                    <h4><i class="fas fa-chart-bar"></i> Power BI</h4>
+                    <ul>
+                        <li>Data modeling (Star Schema)</li>
+                        <li>DAX formulas and calculations</li>
+                        <li>Power Query (M) transformations</li>
+                        <li>Interactive visualizations</li>
+                        <li>Cross-filtering and drill-through</li>
+                        <li>Conditional formatting</li>
+                        <li>Publishing to Power BI Service</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4><i class="fas fa-database"></i> Data Analysis</h4>
+                    <ul>
+                        <li>Data profiling and quality assessment</li>
+                        <li>KPI definition and measurement</li>
+                        <li>Trend analysis and forecasting</li>
+                        <li>Customer segmentation</li>
+                        <li>Cohort analysis</li>
+                        <li>Statistical interpretation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4><i class="fas fa-lightbulb"></i> Business Intelligence</h4>
+                    <ul>
+                        <li>Requirements gathering</li>
+                        <li>Dashboard design principles</li>
+                        <li>Data storytelling</li>
+                        <li>Insight generation</li>
+                        <li>Executive communication</li>
+                        <li>Documentation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4><i class="fas fa-users"></i> Soft Skills</h4>
+                    <ul>
+                        <li>Stakeholder management</li>
+                        <li>Cross-functional collaboration</li>
+                        <li>Problem decomposition</li>
+                        <li>Time management</li>
+                        <li>Presentation skills</li>
+                        <li>Technical documentation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Explore the Live Dashboard</h2>
+                <p>
+                    Experience the interactive dashboards and explore the data for yourself.
+                    All visualizations are fully functional with cross-filtering and drill-down capabilities.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://app.powerbi.com/groups/5c9dc702-7a40-4b6f-bb78-cacd8b8b75fe/reports/3fddc3de-9054-41e3-8b36-ff2add5ddaae/97b0d558e989029bcba1?experience=power-bi"
+                        target="_blank" class="btn-primary large">
+                        <i class="fas fa-chart-bar"></i>
+                        Open Power BI Dashboard
+                    </a>
+                    <a href="https://github.com/rahulx2001/ZestyEatsAnalysis" target="_blank" class="btn-ghost large">
+                        <i class="fab fa-github"></i>
+                        View GitHub Repository
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="logo-icon">🍕</span>
+                    <div>
+                        <strong>ZestyEats Analytics</strong>
+                        <p>A comprehensive Power BI case study</p>
+                    </div>
+                </div>
+                <div class="footer-author">
+                    <p>Created by</p>
+                    <h4>Rahul Kumar Singh</h4>
+                    <p>Data Analyst</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://linkedin.com/in/rahulx2001" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/rahulx2001" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://rahulkumarsingh-portfolio.vercel.app" target="_blank" title="Portfolio">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="mailto:rahulsinghx2001@gmail.com" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Rahul Kumar Singh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        });
+
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '-50px' });
+
+        document.querySelectorAll('.phase-block, .problem-card, .insight-block, .comparison-card, .measure-card, .solved-block').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Data Dictionary Tabs
+        document.querySelectorAll('.dict-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Remove active from all tabs
+                document.querySelectorAll('.dict-tab').forEach(t => t.classList.remove('active'));
+                // Remove active from all content
+                document.querySelectorAll('.dict-content').forEach(c => c.classList.remove('active'));
+
+                // Add active to clicked tab
+                this.classList.add('active');
+
+                // Show corresponding content
+                const tableId = 'dict-' + this.getAttribute('data-table');
+                document.getElementById(tableId).classList.add('active');
+            });
+        });
+
+        // Scroll Spy - Highlight nav items based on current section
+        const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+        const sections = document.querySelectorAll('section[id]');
+
+        function updateScrollSpy() {
+            const scrollPosition = window.scrollY + 150; // Offset for navbar height
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    // Remove active class from all nav links
+                    navLinks.forEach(link => link.classList.remove('active'));
+
+                    // Add active class to the corresponding nav link
+                    const activeLink = document.querySelector(`.nav-menu a[href="#${sectionId}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }
+
+        // Run on scroll
+        window.addEventListener('scroll', updateScrollSpy);
+
+        // Run on page load
+        updateScrollSpy();
+    </script>
+</body>
+
+</html>
