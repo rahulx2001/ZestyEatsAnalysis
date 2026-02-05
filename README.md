@@ -8,10 +8,13 @@
 ![DAX](https://img.shields.io/badge/DAX-CC2927?style=for-the-badge&logo=microsoft&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)
+![Website](https://img.shields.io/badge/Case%20Study-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)
 
 <br>
 
 ### 🔗 [**View Live Dashboard →**](https://app.powerbi.com/groups/5c9dc702-7a40-4b6f-bb78-cacd8b8b75fe/reports/3fddc3de-9054-41e3-8b36-ff2add5ddaae/97b0d558e989029bcba1?experience=power-bi)
+
+### 🌐 [**View Case Study Website →**](https://zestyeats-temp.vercel.app)
 
 <br>
 
@@ -249,10 +252,13 @@ graph TB
 ### Prerequisites
 - [Power BI Desktop](https://powerbi.microsoft.com/en-us/downloads/) (Free)
 
-### Option 1: View Live Dashboard
+### Option 1: View Case Study Website
+🌐 **[Click here to view the interactive case study](https://zestyeats-temp.vercel.app)**
+
+### Option 2: View Live Dashboard
 🔗 **[Click here to view the live dashboard](https://app.powerbi.com/groups/5c9dc702-7a40-4b6f-bb78-cacd8b8b75fe/reports/3fddc3de-9054-41e3-8b36-ff2add5ddaae/97b0d558e989029bcba1?experience=power-bi)**
 
-### Option 2: Download & Explore
+### Option 3: Download & Explore
 ```bash
 # 1. Clone this repository
 git clone https://github.com/rahulx2001/ZestyEatsAnalysis.git
@@ -270,8 +276,11 @@ git clone https://github.com/rahulx2001/ZestyEatsAnalysis.git
 
 ```
 ZestyEatsAnalysis/
-├── 📊 ZestyEatsPowerBi.pbix    # Main dashboard file
-└── 📖 README.md                 # Documentation
+├── 📊 ZestyEatsPowerBi.pbix     # Main Power BI dashboard file
+├── 🌐 index.html                # Case study website
+├── 🎨 style.css                 # Website styling
+├── 📋 CASE_STUDY.md             # Detailed case study documentation
+└── 📖 README.md                 # This documentation
 ```
 
 ---
