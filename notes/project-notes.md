@@ -7,3 +7,4 @@
 - docs: record the scroll spy navigation
 - style: note the active navigation color
 - docs: note the case study sections linked from the page
+- docs: record the Power BI file kept with the project
