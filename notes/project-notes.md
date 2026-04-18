@@ -4,3 +4,4 @@
 - style: record the hero section spacing used on the case study page
 - docs: add a short note on the dashboard views
 - docs: note the animated hero on the HTML case study
+- docs: record the scroll spy navigation
