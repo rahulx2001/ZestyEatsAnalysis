@@ -6,3 +6,4 @@
 - docs: note the animated hero on the HTML case study
 - docs: record the scroll spy navigation
 - style: note the active navigation color
+- docs: note the case study sections linked from the page
