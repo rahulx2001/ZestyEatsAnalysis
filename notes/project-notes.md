@@ -5,3 +5,4 @@
 - docs: add a short note on the dashboard views
 - docs: note the animated hero on the HTML case study
 - docs: record the scroll spy navigation
+- style: note the active navigation color
