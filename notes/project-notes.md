@@ -13,3 +13,4 @@
 - docs: record the font choices on the page
 - docs: note the project structure in the README
 - docs: note the case study navigation links
+- docs: note the case study description
