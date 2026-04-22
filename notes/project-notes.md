@@ -15,3 +15,4 @@
 - docs: note the case study navigation links
 - docs: note the case study description
 - style: record the page stylesheet
+- docs: note the README project structure
