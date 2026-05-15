@@ -9,3 +9,4 @@
 - docs: note the case study sections linked from the page
 - docs: record the Power BI file kept with the project
 - docs: note the PDF performance view
+- docs: note the HTML case study title
