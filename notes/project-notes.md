@@ -10,3 +10,4 @@
 - docs: record the Power BI file kept with the project
 - docs: note the PDF performance view
 - docs: note the HTML case study title
+- docs: record the font choices on the page
