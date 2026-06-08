@@ -16,3 +16,4 @@
 - docs: note the case study description
 - style: record the page stylesheet
 - docs: note the README project structure
+- 2026-06-08: docs: update notes on the HTML case study
