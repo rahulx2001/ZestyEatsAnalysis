@@ -87,3 +87,4 @@
 - 2026-06-19: docs: update notes on the HTML case study (30)
 - 2026-06-19: docs: update notes on the HTML case study (31)
 - 2026-06-19: docs: update notes on the HTML case study (32)
+- 2026-06-19: docs: update notes on the HTML case study (33)
