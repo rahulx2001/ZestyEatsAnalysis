@@ -173,3 +173,4 @@
 - 2026-08-15: docs: update notes on the HTML case study (34)
 - 2026-08-15: docs: update notes on the HTML case study (35)
 - 2026-08-15: docs: update notes on the HTML case study (36)
+- 2026-08-15: docs: update notes on the HTML case study (37)
